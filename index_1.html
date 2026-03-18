@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harlow & Partners | Estate Agents in Luton, Milton Keynes & Environs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --scarlet: #C8392A;
+    --scarlet-dark: #A02D22;
+    --scarlet-light: #E8453A;
+    --cream: #F8F5EF;
+    --stone: #EDE8E0;
+    --charcoal: #1C1C1C;
+    --slate: #4A4A4A;
+    --muted: #8A8480;
+    --white: #FFFFFF;
+    --gold: #B8955A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--charcoal);
+    color: #bbb;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    padding: 8px 0;
+  }
+  .topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar a { color: #bbb; text-decoration: none; }
+  .topbar a:hover { color: var(--white); }
+  .topbar-links { display: flex; gap: 24px; }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid #E8E4DD;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--charcoal);
+  }
+  .logo-mark {
+    width: 42px; height: 42px;
+    background: var(--scarlet);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -1px;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+  .logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--charcoal);
+  }
+  .logo-tagline {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 3px;
+    font-weight: 500;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+  }
+  .nav-links > li > a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--slate);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    display: block;
+    white-space: nowrap;
+  }
+  .nav-links > li > a:hover { color: var(--scarlet); background: rgba(200,57,42,0.06); }
+  .nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.22s;
+    cursor: pointer;
+    border: none;
+    white-space: nowrap;
+    gap: 8px;
+  }
+  .btn-primary {
+    background: var(--scarlet);
+    color: var(--white);
+  }
+  .btn-primary:hover { background: var(--scarlet-dark); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(200,57,42,0.3); }
+  .btn-outline {
+    background: transparent;
+    color: var(--charcoal);
+    border: 1.5px solid #D8D4CD;
+  }
+  .btn-outline:hover { border-color: var(--scarlet); color: var(--scarlet); }
+  .btn-lg { padding: 14px 32px; font-size: 15px; }
+  .btn-white {
+    background: var(--white);
+    color: var(--scarlet);
+    font-weight: 700;
+  }
+  .btn-white:hover { background: var(--cream); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 88vh;
+    background: var(--charcoal);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to right, rgba(28,28,28,0.95) 40%, rgba(28,28,28,0.5) 100%),
+      url('https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?w=1600&q=80') center/cover no-repeat;
+  }
+  .hero-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 80px 32px;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 440px;
+    gap: 64px;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,57,42,0.2);
+    border: 1px solid rgba(200,57,42,0.4);
+    color: #F08070;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before { content: ''; width: 6px; height: 6px; background: var(--scarlet-light); border-radius: 50%; }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 5vw, 76px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.08;
+    margin-bottom: 28px;
+    letter-spacing: -0.02em;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.65;
+    margin-bottom: 44px;
+    max-width: 480px;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  /* ── SEARCH CARD ── */
+  .search-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+  }
+  .search-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+  .search-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .tab-group {
+    display: flex;
+    background: var(--stone);
+    border-radius: 8px;
+    padding: 4px;
+    margin-bottom: 20px;
+    gap: 4px;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab-btn.active {
+    background: var(--white);
+    color: var(--scarlet);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .search-input-wrap {
+    position: relative;
+    margin-bottom: 12px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 14px 16px 14px 44px;
+    border: 1.5px solid #E0DCD4;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--charcoal);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--scarlet); background: var(--white); }
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+  }
+  .search-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .search-select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #E0DCD4;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--slate);
+    background: var(--cream);
+    outline: none;
+    cursor: pointer;
+  }
+  .search-select:focus { border-color: var(--scarlet); }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--scarlet);
+    padding: 24px 0;
+  }
+  .stats-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    divide-x: 1px solid rgba(255,255,255,0.2);
+  }
+  .stat-item {
+    text-align: center;
+    padding: 8px 24px;
+    border-right: 1px solid rgba(255,255,255,0.2);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 90px 0; }
+  .section-inner { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--scarlet);
+    margin-bottom: 16px;
+  }
+  .section-label::before { content: ''; width: 24px; height: 2px; background: var(--scarlet); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .section-title em { font-style: italic; color: var(--scarlet); }
+  .section-sub {
+    font-size: 16px;
+    color: var(--slate);
+    line-height: 1.7;
+    margin-top: 16px;
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  /* ── SERVICES GRID ── */
+  .services-bg { background: var(--cream); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 36px 32px;
+    border: 1px solid #ECEAE5;
+    transition: all 0.28s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--scarlet);
+    transform: scaleX(0);
+    transition: transform 0.28s;
+  }
+  .service-card:hover { box-shadow: 0 12px 48px rgba(0,0,0,0.1); transform: translateY(-4px); border-color: transparent; }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon {
+    width: 52px; height: 52px;
+    background: var(--cream);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    font-size: 24px;
+    transition: background 0.28s;
+  }
+  .service-card:hover .service-icon { background: rgba(200,57,42,0.1); }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 10px;
+  }
+  .service-card p { font-size: 14px; color: var(--slate); line-height: 1.6; font-weight: 300; }
+  .service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--scarlet);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 18px;
+    transition: gap 0.2s;
+  }
+  .service-link:hover { gap: 10px; }
+
+  /* ── FEATURED PROPERTIES ── */
+  .props-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 48px;
+  }
+  .props-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .prop-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #ECEAE5;
+    background: var(--white);
+    transition: all 0.28s;
+    cursor: pointer;
+  }
+  .prop-card:hover { box-shadow: 0 16px 56px rgba(0,0,0,0.12); transform: translateY(-4px); border-color: transparent; }
+  .prop-img {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+  }
+  .prop-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .prop-card:hover .prop-img img { transform: scale(1.05); }
+  .prop-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--scarlet);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .prop-badge.let { background: var(--charcoal); }
+  .prop-fav {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(255,255,255,0.9);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+  }
+  .prop-body { padding: 22px 20px; }
+  .prop-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+  .prop-pcm { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .prop-address {
+    font-size: 14px;
+    color: var(--slate);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .prop-area {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .prop-area::before { content: '📍'; font-size: 11px; }
+  .prop-specs {
+    display: flex;
+    gap: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--stone);
+  }
+  .prop-spec {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--slate);
+    font-weight: 500;
+  }
+  .prop-spec svg { opacity: 0.5; }
+
+  /* ── VALUATION CTA ── */
+  .valuation-section {
+    background: var(--charcoal);
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .valuation-section::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,57,42,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .val-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .val-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .val-label::before { content: ''; width: 24px; height: 2px; background: var(--gold); }
+  .val-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .val-title em { font-style: italic; color: var(--gold); }
+  .val-text {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+  .val-form {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 36px;
+    backdrop-filter: blur(8px);
+  }
+  .val-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-input {
+    width: 100%;
+    padding: 13px 16px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input::placeholder { color: rgba(255,255,255,0.4); }
+  .form-input:focus { border-color: var(--gold); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  /* ── AREAS ── */
+  .areas-bg { background: var(--cream); }
+  .areas-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 52px;
+  }
+  .area-card {
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    height: 200px;
+    cursor: pointer;
+  }
+  .area-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+    filter: brightness(0.7);
+  }
+  .area-card:hover img { transform: scale(1.08); filter: brightness(0.5); }
+  .area-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    transition: all 0.3s;
+  }
+  .area-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .area-count {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 500;
+  }
+  .area-card:hover .area-count { color: var(--gold); }
+
+  /* ── WHY US ── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+  .why-list { display: flex; flex-direction: column; gap: 28px; }
+  .why-item { display: flex; gap: 20px; align-items: flex-start; }
+  .why-num {
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    background: var(--scarlet);
+    color: var(--white);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .why-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+  }
+  .why-item p { font-size: 14px; color: var(--slate); line-height: 1.65; font-weight: 300; }
+  .why-image {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+  }
+  .why-image img { width: 100%; height: 480px; object-fit: cover; }
+  .why-badge {
+    position: absolute;
+    bottom: 28px;
+    left: 28px;
+    background: var(--white);
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  }
+  .why-badge-icon { font-size: 28px; }
+  .why-badge-text span:first-child {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--charcoal);
+    display: block;
+    line-height: 1;
+  }
+  .why-badge-text span:last-child {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── REVIEWS ── */
+  .reviews-bg { background: var(--charcoal); }
+  .reviews-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+  .reviews-header .section-title { color: var(--white); }
+  .reviews-header .section-label { color: var(--gold); }
+  .reviews-header .section-label::before { background: var(--gold); }
+  .stars { display: flex; gap: 3px; color: #F5C842; font-size: 16px; margin-bottom: 16px; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .review-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 28px;
+    transition: all 0.28s;
+  }
+  .review-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+  .review-text {
+    font-size: 15px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-weight: 300;
+    font-style: italic;
+  }
+  .review-author {
+    font-weight: 600;
+    color: var(--white);
+    font-size: 14px;
+  }
+  .review-location { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 3px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #111;
+    color: rgba(255,255,255,0.6);
+    padding: 72px 0 40px;
+  }
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 300px repeat(4, 1fr);
+    gap: 48px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 36px;
+  }
+  .footer-brand p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 20px 0 24px;
+    font-weight: 300;
+  }
+  .footer-social { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+  .social-btn:hover { background: var(--scarlet); color: white; }
+  .footer-col h4 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 300;
+  }
+  .footer-col ul li a:hover { color: var(--white); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+  }
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .footer-logo .logo-mark { width: 36px; height: 36px; font-size: 16px; }
+  .footer-logo .logo-name { color: var(--white); font-size: 16px; }
+  .footer-logo .logo-tagline { color: rgba(255,255,255,0.4); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content > * {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero-title { animation-delay: 0.22s; }
+  .hero-sub { animation-delay: 0.34s; }
+  .hero-actions { animation-delay: 0.46s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .search-card { display: none; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .props-grid { grid-template-columns: 1fr 1fr; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .areas-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .val-inner { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-links">
+      <a href="#">Report a Repair</a>
+      <a href="#">Careers</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div>Serving Luton, Milton Keynes & surrounding areas · Est. 1981</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">H&P</div>
+      <div class="logo-text">
+        <span class="logo-name">Harlow & Partners</span>
+        <span class="logo-tagline">Luton, MK & Environs</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">Find a Property</a></li>
+      <li><a href="#">Sell or Let</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Area Guides</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-outline">Sign In</a>
+      <a href="#" class="btn btn-primary">Book Valuation</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Luton, Milton Keynes & Environs Property Experts</div>
+      <h1 class="hero-title">
+        Luton. MK.<br>
+        Environs.<br>
+        <em>We get it.</em>
+      </h1>
+      <p class="hero-sub">
+        Delivering exceptional service, trusted advice, and outstanding results across Luton, Milton Keynes and the surrounding areas since 1981. Local expertise, five-star service.
+      </p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary btn-lg">Search Properties</a>
+        <a href="#" class="btn btn-white btn-lg">Book a Free Valuation</a>
+      </div>
+    </div>
+
+    <!-- SEARCH CARD -->
+    <div class="search-card">
+      <h3>Find Your Property</h3>
+      <p>Hundreds of properties available across Luton, Milton Keynes & surrounding areas</p>
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="setTab(this)">For Sale</button>
+        <button class="tab-btn" onclick="setTab(this)">To Rent</button>
+        <button class="tab-btn" onclick="setTab(this)">New Homes</button>
+      </div>
+      <div class="search-input-wrap">
+        <span class="search-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </span>
+        <input type="text" class="search-input" placeholder="Area, postcode or station...">
+      </div>
+      <div class="search-filters">
+        <select class="search-select">
+          <option>Min price</option>
+          <option>£200,000</option>
+          <option>£350,000</option>
+          <option>£500,000</option>
+          <option>£750,000</option>
+          <option>£1,000,000</option>
+        </select>
+        <select class="search-select">
+          <option>Max price</option>
+          <option>£500,000</option>
+          <option>£750,000</option>
+          <option>£1,000,000</option>
+          <option>£1,500,000</option>
+          <option>£2,000,000+</option>
+        </select>
+        <select class="search-select">
+          <option>Bedrooms</option>
+          <option>Studio</option>
+          <option>1+ bed</option>
+          <option>2+ beds</option>
+          <option>3+ beds</option>
+          <option>4+ beds</option>
+        </select>
+        <select class="search-select">
+          <option>Property type</option>
+          <option>Flat / Apartment</option>
+          <option>House</option>
+          <option>Terraced</option>
+          <option>Semi-detached</option>
+          <option>Detached</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Search Properties
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-number">£2.8bn</div>
+      <div class="stat-label">Property Sales in 2024</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">15,000+</div>
+      <div class="stat-label">Active Tenancies</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">50+</div>
+      <div class="stat-label">Branches Across the Region</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">30,000+</div>
+      <div class="stat-label">Five Star Reviews</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-bg">
+  <div class="section-inner">
+    <div class="section-label">Our Services</div>
+    <h2 class="section-title">A full suite of services <em>tailored</em> for our region</h2>
+    <p class="section-sub">Whether you're buying, selling, renting, or investing in Luton, Milton Keynes or the surrounding areas – our expert teams are here to guide you at every stage.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>Residential Sales</h3>
+        <p>Expert guidance from valuation to completion, with deep local market knowledge across Luton, Milton Keynes and surrounding towns.</p>
+        <a href="#" class="service-link">Learn more →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔑</div>
+        <h3>Residential Lettings</h3>
+        <p>From finding the perfect tenant to managing your investment, we handle every aspect of the letting process.</p>
+        <a href="#" class="service-link">Learn more →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏗️</div>
+        <h3>New Homes</h3>
+        <p>Discover the region's finest new developments, from starter homes to executive family houses across Luton, Milton Keynes and beyond.</p>
+        <a href="#" class="service-link">Learn more →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Property Management</h3>
+        <p>Full management services protecting your investment and ensuring your tenants receive exceptional care.</p>
+        <a href="#" class="service-link">Learn more →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚖️</div>
+        <h3>Property Solicitors</h3>
+        <p>Specialist conveyancing for residential and commercial properties, keeping your transaction on track.</p>
+        <a href="#" class="service-link">Learn more →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💼</div>
+        <h3>Corporate Relocation</h3>
+        <p>Tailored solutions for businesses moving staff to London, with dedicated relocation specialists.</p>
+        <a href="#" class="service-link">Learn more →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PROPERTIES -->
+<section>
+  <div class="section-inner">
+    <div class="props-header">
+      <div>
+        <div class="section-label">Featured Listings</div>
+        <h2 class="section-title">Properties you'll <em>love</em></h2>
+      </div>
+      <a href="#" class="btn btn-outline">View all properties →</a>
+    </div>
+    <div class="props-grid">
+
+      <div class="prop-card">
+        <div class="prop-img">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Property">
+          <div class="prop-badge">For Sale</div>
+          <div class="prop-fav">♡</div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">£875,000</div>
+          <div class="prop-address">Grange Avenue, Luton</div>
+          <div class="prop-area">Luton · LU1</div>
+          <div class="prop-specs">
+            <span class="prop-spec">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+              3 bed
+            </span>
+            <span class="prop-spec">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V2h18v20M12 2v20"/></svg>
+              2 bath
+            </span>
+            <span class="prop-spec">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+              1,250 sq ft
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-img">
+          <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80" alt="Property">
+          <div class="prop-badge let">To Rent</div>
+          <div class="prop-fav">♡</div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">£4,200 <span class="prop-pcm">/ month</span></div>
+          <div class="prop-address">Caldecotte Lake Drive, Milton Keynes</div>
+          <div class="prop-area">Milton Keynes · MK7</div>
+          <div class="prop-specs">
+            <span class="prop-spec">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+              4 bed
+            </span>
+            <span class="prop-spec">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V2h18v20M12 2v20"/></svg>
+              3 bath
+            </span>
+            <span class="prop-spec">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+              2,100 sq ft
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-img">
+          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=80" alt="Property">
+          <div class="prop-badge">For Sale</div>
+          <div class="prop-fav">♡</div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">£1,495,000</div>
+          <div class="prop-address">Woburn Road, Ampthill</div>
+          <div class="prop-area">Central Bedfordshire · MK45</div>
+          <div class="prop-specs">
+            <span class="prop-spec">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+              5 bed
+            </span>
+            <span class="prop-spec">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V2h18v20M12 2v20"/></svg>
+              3 bath
+            </span>
+            <span class="prop-spec">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+              2,800 sq ft
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VALUATION CTA -->
+<div class="valuation-section">
+  <div class="val-inner">
+    <div>
+      <div class="val-label">Free Valuation</div>
+      <h2 class="val-title">What's your property <em>really</em> worth?</h2>
+      <p class="val-text">With branches across Luton, Milton Keynes and the surrounding areas, and over 40 years of local property expertise, we'll give you an accurate, honest valuation backed by real market data — not guesswork. No obligation, no pressure.</p>
+      <div style="display:flex;gap:32px;flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--gold);line-height:1;">24hr</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:4px;text-transform:uppercase;letter-spacing:0.08em;">Response time</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--gold);line-height:1;">Free</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:4px;text-transform:uppercase;letter-spacing:0.08em;">No obligation</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--gold);line-height:1;">Local</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:4px;text-transform:uppercase;letter-spacing:0.08em;">Expert advice</div>
+        </div>
+      </div>
+    </div>
+    <div class="val-form">
+      <h3>Book Your Free Valuation</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="text" class="form-input" placeholder="First name">
+        </div>
+        <div class="form-group">
+          <input type="text" class="form-input" placeholder="Last name">
+        </div>
+      </div>
+      <div class="form-group">
+        <input type="text" class="form-input" placeholder="Property address or postcode">
+      </div>
+      <div class="form-group">
+        <input type="email" class="form-input" placeholder="Email address">
+      </div>
+      <div class="form-group">
+        <input type="tel" class="form-input" placeholder="Phone number">
+      </div>
+      <div class="form-group">
+        <select class="form-input" style="color:rgba(255,255,255,0.6);">
+          <option>I'm looking to...</option>
+          <option>Sell my property</option>
+          <option>Let my property</option>
+          <option>Both sell and let</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-lg" style="width:100%;justify-content:center;margin-top:8px;">
+        Request Free Valuation
+      </button>
+      <p style="font-size:12px;color:rgba(255,255,255,0.35);margin-top:14px;text-align:center;line-height:1.6;">By submitting you agree to our Privacy Policy. We'll never share your data.</p>
+    </div>
+  </div>
+</div>
+
+<!-- LOCAL AREAS -->
+<section class="areas-bg">
+  <div class="section-inner">
+    <div class="section-label">Our Areas</div>
+    <h2 class="section-title">Explore our <em>local</em> neighbourhoods</h2>
+    <p class="section-sub">From Luton town centre to the villages of Bedfordshire and the new districts of Milton Keynes, our area guides help you find the perfect place to call home.</p>
+    <div class="areas-grid">
+      <div class="area-card">
+        <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=400&q=80" alt="Luton">
+        <div class="area-overlay">
+          <div class="area-name">Luton</div>
+          <div class="area-count">186 properties</div>
+        </div>
+      </div>
+      <div class="area-card">
+        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=400&q=80" alt="Milton Keynes">
+        <div class="area-overlay">
+          <div class="area-name">Milton Keynes</div>
+          <div class="area-count">214 properties</div>
+        </div>
+      </div>
+      <div class="area-card">
+        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400&q=80" alt="Dunstable">
+        <div class="area-overlay">
+          <div class="area-name">Dunstable</div>
+          <div class="area-count">94 properties</div>
+        </div>
+      </div>
+      <div class="area-card">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&q=80" alt="Bedford">
+        <div class="area-overlay">
+          <div class="area-name">Bedford & Villages</div>
+          <div class="area-count">121 properties</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="#" class="btn btn-outline btn-lg">View all area guides</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY HARLOW -->
+<section>
+  <div class="section-inner">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">Four decades of <em>local</em> expertise</h2>
+    <div class="why-grid">
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div>
+            <h4>Deep Local Knowledge</h4>
+            <p>Our agents live and work in the communities they serve. Real insight from people who truly know Luton, Milton Keynes and the surrounding villages, streets, and micro-markets.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div>
+            <h4>Transparent Communication</h4>
+            <p>No jargon, no hidden agendas. We keep you informed at every step with clear, honest updates — because buying or selling a home is one of life's biggest decisions.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div>
+            <h4>Outstanding Results</h4>
+            <p>Our track record speaks for itself. Over £2.8 billion in property sales in 2024 alone, with consistently strong prices achieved for our clients across Luton, Milton Keynes and the wider region.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <div>
+            <h4>Full Service Support</h4>
+            <p>From solicitors to mortgage advisers, surveyors to furnishing specialists — everything you need under one roof, seamlessly coordinated by your dedicated local agent.</p>
+          </div>
+        </div>
+      </div>
+      <div class="why-image">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80" alt="Local office">
+        <div class="why-badge">
+          <div class="why-badge-icon">⭐</div>
+          <div class="why-badge-text">
+            <span>30,000+</span>
+            <span>Five Star Reviews</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-bg">
+  <div class="section-inner">
+    <div class="reviews-header">
+      <div>
+        <div class="section-label">Client Reviews</div>
+        <h2 class="section-title" style="color:var(--white);">What our clients say</h2>
+      </div>
+      <a href="#" class="btn btn-outline" style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.2);">Read all reviews →</a>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"The team at Harlow & Partners were exceptional throughout our sale. They kept us informed at every stage and achieved a price above our asking price. Couldn't recommend them more highly."</p>
+        <div class="review-author">Sarah M.</div>
+        <div class="review-location">Sold in Luton</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Finding a rental in Milton Keynes felt overwhelming at first, but the lettings team made it completely painless. They listened to exactly what we needed and found us the perfect home within two weeks."</p>
+        <div class="review-author">James & Priya T.</div>
+        <div class="review-location">Renting in Milton Keynes</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"As a landlord with multiple properties, I've worked with many agents. Harlow & Partners stand head and shoulders above the rest. Their property management service is genuinely outstanding."</p>
+        <div class="review-author">David K.</div>
+        <div class="review-location">Landlord, Dunstable</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="logo-mark">H&P</div>
+          <div class="logo-text">
+            <span class="logo-name">Harlow & Partners</span>
+            <span class="logo-tagline">Luton, MK & Environs</span>
+          </div>
+        </div>
+        <p>Delivering exceptional service, communication and outstanding results for buyers, sellers, landlords and tenants across Luton, Milton Keynes and the surrounding areas since 1981.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">f</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">tw</a>
+          <a href="#" class="social-btn">ig</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Residential</h4>
+        <ul>
+          <li><a href="#">Property for Sale</a></li>
+          <li><a href="#">Property to Rent</a></li>
+          <li><a href="#">Residential Sales</a></li>
+          <li><a href="#">Residential Lettings</a></li>
+          <li><a href="#">New Homes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Property Management</a></li>
+          <li><a href="#">Block Management</a></li>
+          <li><a href="#">Property Solicitors</a></li>
+          <li><a href="#">Mortgages</a></li>
+          <li><a href="#">Corporate Relocation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Branch Finder</a></li>
+          <li><a href="#">Area Guides</a></li>
+          <li><a href="#">News & Insights</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="#">Mortgage Calculator</a></li>
+          <li><a href="#">Stamp Duty Calculator</a></li>
+          <li><a href="#">Rental Yield Calculator</a></li>
+          <li><a href="#">Affordability Calculator</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>©2026 Harlow & Partners Limited. Registered in England & Wales. All rights reserved.</span>
+      <div style="display:flex;gap:20px;">
+        <a href="#" style="color:rgba(255,255,255,0.35);text-decoration:none;">Privacy Policy</a>
+        <a href="#" style="color:rgba(255,255,255,0.35);text-decoration:none;">Cookie Policy</a>
+        <a href="#" style="color:rgba(255,255,255,0.35);text-decoration:none;">Complaints</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function setTab(btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Animate stats on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = 'fadeUp 0.6s ease both';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .prop-card, .area-card, .review-card').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
